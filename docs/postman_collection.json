@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "Microservicio de Pedidos",
+    "_postman_id": "b6f2f0f0-1a2b-4c3d-9e1f-pedidos000001",
+    "description": "Colección de pruebas para el Microservicio de Pedidos (Orders). Incluye un request por endpoint, con ejemplos de casos exitosos y de error.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Crear pedido (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario_id\": 1,\n  \"items\": [\n    {\"producto_id\": 101, \"cantidad\": 2, \"precio_unitario\": 25000},\n    {\"producto_id\": 202, \"cantidad\": 1, \"precio_unitario\": 15000}\n  ]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/pedidos", "host": ["{{baseUrl}}"], "path": ["pedidos"] }
+      }
+    },
+    {
+      "name": "Crear pedido - error de validación (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": []\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/pedidos", "host": ["{{baseUrl}}"], "path": ["pedidos"] }
+      }
+    },
+    {
+      "name": "Obtener pedido por id (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/pedidos/1", "host": ["{{baseUrl}}"], "path": ["pedidos", "1"] }
+      }
+    },
+    {
+      "name": "Obtener pedido inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/pedidos/999", "host": ["{{baseUrl}}"], "path": ["pedidos", "999"] }
+      }
+    },
+    {
+      "name": "Listar pedidos por usuario (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pedidos?usuario_id=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["pedidos"],
+          "query": [{ "key": "usuario_id", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "Actualizar estado del pedido (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"confirmado\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/pedidos/1/estado", "host": ["{{baseUrl}}"], "path": ["pedidos", "1", "estado"] }
+      }
+    },
+    {
+      "name": "Actualizar estado - transición inválida (409)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"entregado\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/pedidos/1/estado", "host": ["{{baseUrl}}"], "path": ["pedidos", "1", "estado"] }
+      }
+    },
+    {
+      "name": "Actualizar estado - estado no válido (400)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"volando\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/pedidos/1/estado", "host": ["{{baseUrl}}"], "path": ["pedidos", "1", "estado"] }
+      }
+    }
+  ]
+}
