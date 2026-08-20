@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: microservicio-pedidos
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: ./database/pedidos.db
+    healthCheckPath: /health
