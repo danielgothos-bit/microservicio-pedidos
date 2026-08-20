@@ -17,15 +17,18 @@ function crearPedido({ usuario_id, items, total, estado }) {
     VALUES (@pedido_id, @producto_id, @cantidad, @precio_unitario)
   `);
 
-  const transaccion = db.transaction((data) => {
+  // node:sqlite no ofrece un helper de transacciones como better-sqlite3,
+  // así que se maneja manualmente con BEGIN/COMMIT/ROLLBACK.
+  db.exec('BEGIN');
+  try {
     const info = insertPedido.run({
-      usuario_id: data.usuario_id,
-      estado: data.estado,
-      total: data.total,
+      usuario_id,
+      estado,
+      total,
     });
     const pedidoId = info.lastInsertRowid;
 
-    for (const item of data.items) {
+    for (const item of items) {
       insertItem.run({
         pedido_id: pedidoId,
         producto_id: item.producto_id,
@@ -34,11 +37,12 @@ function crearPedido({ usuario_id, items, total, estado }) {
       });
     }
 
-    return pedidoId;
-  });
-
-  const pedidoId = transaccion({ usuario_id, items, total, estado });
-  return obtenerPedidoPorId(pedidoId);
+    db.exec('COMMIT');
+    return obtenerPedidoPorId(pedidoId);
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
 }
 
 function obtenerPedidoPorId(id) {

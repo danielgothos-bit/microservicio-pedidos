@@ -57,9 +57,9 @@ El diagrama (también disponible en formato vectorial en
 
 | Categoría          | Tecnología                                   |
 |---------------------|-----------------------------------------------|
-| Lenguaje / Runtime  | Node.js (v18+)                                 |
+| Lenguaje / Runtime  | Node.js (v22.5+)                               |
 | Framework HTTP      | Express 4                                      |
-| Base de datos       | SQLite (driver `better-sqlite3`, síncrono)     |
+| Base de datos       | SQLite (módulo nativo `node:sqlite`, sin dependencias que compilar) |
 | Middlewares         | `cors`, `morgan`, validación propia            |
 | Variables de entorno| `dotenv`                                       |
 | Control de versiones| Git / GitHub                                   |
@@ -280,7 +280,7 @@ Endpoint auxiliar usado para *health checks* (por ejemplo por Render).
 
 ## Instalación y ejecución local
 
-Requisitos: Node.js 18 o superior y npm.
+Requisitos: Node.js 22.5 o superior (incluye el módulo nativo `node:sqlite`) y npm.
 
 ```bash
 # 1. Clonar el repositorio
